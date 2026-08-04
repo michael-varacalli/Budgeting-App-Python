@@ -1,5 +1,7 @@
 import sqlite3
+
 import pandas as pd
+
 
 def database_create(database_name, table_name, columns):
     conn = sqlite3.connect(f"{database_name}.db")
@@ -8,9 +10,7 @@ def database_create(database_name, table_name, columns):
     column_definitions = []
 
     for column_name, data_type in columns:
-            column_definitions.append(
-                f"{column_name} {data_type}"
-            )
+        column_definitions.append(f"{column_name} {data_type}")
     column_string = ", ".join(column_definitions)
 
     cursor.execute(f"""
@@ -33,11 +33,12 @@ def add_transaction(database_name, table_name, category, amount, date):
         INSERT INTO {table_name} (category, amount, date)
         VALUES (?, ?, ?)
         """,
-        (category, amount, date)
+        (category, amount, date),
     )
 
     conn.commit()
     conn.close()
+
 
 def remove_transaction(database_name, table_name, transaction_id):
     conn = sqlite3.connect(f"{database_name}.db")
@@ -48,7 +49,7 @@ def remove_transaction(database_name, table_name, transaction_id):
         DELETE FROM {table_name}
         WHERE id = ?
         """,
-        (transaction_id,)
+        (transaction_id,),
     )
 
     conn.commit()
@@ -58,14 +59,12 @@ def remove_transaction(database_name, table_name, transaction_id):
 def get_transactions(database_name, table_name):
     conn = sqlite3.connect(f"{database_name}.db")
 
-    df = pd.read_sql_query(
-        f"SELECT * FROM {table_name}",
-        conn
-    )
+    df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
 
     conn.close()
 
     return df
+
 
 def add_categories(database_name, table_name, category):
     conn = sqlite3.connect(f"{database_name}.db")
@@ -76,5 +75,17 @@ def add_categories(database_name, table_name, category):
         INSERT INTO {table_name} (category)
         VALUES (?)
         """,
-        (category,)
+        (category,),
     )
+    conn.commit()
+    conn.close()
+
+
+def get_categories(database_name, table_name):
+    conn = sqlite3.connect(f"{database_name}.db")
+
+    df = pd.read_sql_query(f"SELECT category FROM {table_name}", conn)
+
+    conn.close()
+
+    return df
