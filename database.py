@@ -24,16 +24,16 @@ def database_create(database_name, table_name, columns):
     conn.close()
 
 
-def add_transaction(database_name, table_name, category, amount, date):
+def add_transaction(database_name, table_name, type, category, amount, date):
     conn = sqlite3.connect(f"{database_name}.db")
     cursor = conn.cursor()
 
     cursor.execute(
         f"""
-        INSERT INTO {table_name} (category, amount, date)
-        VALUES (?, ?, ?)
+        INSERT INTO {table_name} (type, category, amount, date)
+        VALUES (?, ?, ?, ?)
         """,
-        (category, amount, date),
+        (type, category, amount, date),
     )
 
     conn.commit()
@@ -66,7 +66,7 @@ def get_transactions(database_name, table_name):
     return df
 
 
-def add_categories(database_name, table_name, category):
+def add_category(database_name, table_name, category):
     conn = sqlite3.connect(f"{database_name}.db")
     cursor = conn.cursor()
 
