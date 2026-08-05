@@ -91,3 +91,14 @@ with c2:
     st.metric("Total Expenses", f"${total_expenses:,.2f}")
 with c3:
     st.metric("Net Total", f"${net_total:,.2f}")
+
+# ---------------
+# Pie Chart
+# ---------------
+
+expense_totals = (
+    expenses.groupby("category")["amount"].sum().sort_values(ascending=False)
+)
+
+st.subheader("Expense Totals")
+st.bar_chart(expense_totals)
