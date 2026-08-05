@@ -2,6 +2,10 @@ import pandas as pd
 import streamlit as st
 from database import *
 
+# ---------------
+# Database Setup
+# ---------------
+
 columns = [
     ("type", "TEXT"),
     ("category", "TEXT"),
@@ -16,16 +20,20 @@ columns2 = [
 database_create("finance", "transactions", columns)
 database_create("finance", "categories", columns2)
 
-# new category
+# ---------------
+# New Category
+# ---------------
 
 st.subheader("New Category")
 
-NC = new_category = st.text_input("New Category")
+New_Category_Input = st.text_input("New Category")
 
 if st.button("Add Category"):
-    add_category("finance", "categories", NC)
+    add_category("finance", "categories", New_Category_Input)
 
-# --------------------------------------------
+# ---------------
+# Database Inputs
+# ---------------
 
 categories = get_categories("finance", "categories")
 
@@ -33,15 +41,20 @@ category_list = categories["category"].tolist()
 
 types = ["Income", "Expense"]
 
-T = st.selectbox("Type", types)
-C = st.selectbox("Category", category_list)
-A = st.number_input("Amount", min_value=0.0)
-D = st.date_input("Date")
-date = str(D)
+Type_input = st.selectbox("Type", types)
+Category_input = st.selectbox("Category", category_list)
+Amount_input = st.number_input("Amount", min_value=0.0)
+Date_input = st.date_input("Date")
+date = str(Date_input)
 
+# ---------------
+# UI Display
+# ---------------
 
 if st.button("Add Transaction"):
-    add_transaction("finance", "transactions", T, C, A, date)
+    add_transaction(
+        "finance", "transactions", Type_input, Category_input, Amount_input, date
+    )
 
     st.success("Transaction added!")
 
@@ -61,6 +74,10 @@ with left:
 with right:
     st.subheader("Income")
     st.dataframe(income.style.format({"amount": "${:,.2f}"}))
+
+# ---------------
+# Dashboard
+# ---------------
 
 total_expenses = expenses["amount"].sum()
 total_income = income["amount"].sum()
