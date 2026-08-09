@@ -89,3 +89,28 @@ def get_categories(database_name, table_name):
     conn.close()
 
     return df
+
+
+def add_budget(database_name, table_name, category, amount):
+    conn = sqlite3.connect(f"{database_name}.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        f"""
+        INSERT INTO {table_name} (category, amount)
+        VALUES (?, ?)
+        """,
+        (category, amount),
+    )
+    conn.commit()
+    conn.close()
+
+
+def get_budgets(database_name, table_name):
+    conn = sqlite3.connect(f"{database_name}.db")
+
+    df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+
+    conn.close()
+
+    return df

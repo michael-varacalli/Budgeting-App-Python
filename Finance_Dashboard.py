@@ -20,13 +20,24 @@ columns2 = [
     ("category", "TEXT"),
 ]
 
+columns3 = [
+    ("transaction_id", "INTEGER"),
+    ("category", "TEXT UNIQUE"),
+    ("amount", "REAL"),
+]
+
+
 database_create("finance", "transactions", columns)
 database_create("finance", "categories", columns2)
+database_create("finance", "budgets", columns3)
 
 df = get_transactions("finance", "transactions")
 
 expenses = df[df["type"] == "Expense"]
 income = df[df["type"] == "Income"]
+
+df2 = get_budgets("finance", "budgets")
+budget = df2[["category", "amount"]]
 
 
 # ---------------
@@ -89,6 +100,8 @@ with right:
     st.subheader("Income")
     st.dataframe(income.style.format({"amount": "${:,.2f}"}))
 
+st.subheader("Budget")
+st.dataframe(budget.style.format({"amount": "${:,.2f}"}))
 
 # ---------------
 # Database Inputs
@@ -134,3 +147,14 @@ transaction_id = st.number_input("Transaction ID", min_value=0)
 if st.button("Delete Transaction"):
     remove_transaction("finance", "transactions", transaction_id)
     st.success("Transaction deleted!")
+
+# ---------------
+# Budget
+# ---------------
+st.subheader("Budget")
+
+Category_input2 = st.selectbox("Category", category_list, key="budget_category")
+Amount_input2 = st.number_input("Amount", min_value=0.0, key="budget_amount")
+if st.button("Set Budget"):
+    add_budget("finance", "budgets", Category_input2, Amount_input2)
+    st.success("Budget set!")
