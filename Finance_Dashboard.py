@@ -1,4 +1,5 @@
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 from database import *
 
@@ -93,12 +94,13 @@ with c3:
     st.metric("Net Total", f"${net_total:,.2f}")
 
 # ---------------
-# Pie Chart
+# Bar Chart
 # ---------------
 
-expense_totals = (
-    expenses.groupby("category")["amount"].sum().sort_values(ascending=False)
-)
+expense_totals = expenses.groupby("category", as_index=False)["amount"].sum()
 
 st.subheader("Expense Totals")
-st.bar_chart(expense_totals)
+fig = px.bar(expense_totals, x="category", y="amount", title="Expenses by Category")
+
+st.plotly_chart(fig, use_container_width=True)
+st.set_page_config(page_title="Finance Dashboard", layout="wide")
